@@ -1,21 +1,28 @@
 ---
-Title: ""
-Ticket: ""
-Status: ""
-Topics: []
-DocType: ""
-Intent: ""
+Title: "Implementation Guide for mdlinkcheck — Markdown Internal Link Checker"
+Ticket: mdp-1
+Status: active
+Topics:
+    - python
+    - cli
+    - markdown
+    - link-checker
+    - stdlib-tool
+DocType: design-doc
+Intent: long-term
 Owners: []
 RelatedFiles:
-    - Path: TASK.md.txt
-      Note: Frozen specification (invocation contract
-    - Path: test_acceptance.py
+    - Path: /home/manuel/code/wesen/2026-07-04--mdlint-qwen3/TASK.md.txt
+      Note: Frozen specification (invocation contract, exit codes, link types, slug algorithm, JSON schema)
+    - Path: /home/manuel/code/wesen/2026-07-04--mdlint-qwen3/test_acceptance.py
       Note: Frozen acceptance test suite (26 tests defining behavioral contract)
 ExternalSources: []
-Summary: ""
-LastUpdated: 0001-01-01T00:00:00Z
-WhatFor: ""
-WhenToUse: ""
+Summary: >
+  Comprehensive implementation guide for a new intern to understand and implement mdlinkcheck.
+  Covers architecture, frozen slug algorithm, link classification, fenced-block exclusion,
+  ignore-glob semantics, JSON/human output, test strategy, phased implementation plan,
+  API references, decision records, ASCII diagrams, and pseudocode.
+LastUpdated: 2026-07-04T17:01:00Z
 ---
 
 

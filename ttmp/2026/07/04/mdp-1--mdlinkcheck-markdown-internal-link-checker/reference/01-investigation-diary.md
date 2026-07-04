@@ -1,20 +1,26 @@
 ---
-Title: ""
-Ticket: ""
-Status: ""
-Topics: []
-DocType: ""
-Intent: ""
+Title: "Investigation Diary"
+Ticket: mdp-1
+Status: active
+Topics:
+    - python
+    - cli
+    - markdown
+    - link-checker
+    - stdlib-tool
+DocType: reference
+Intent: long-term
 Owners: []
 RelatedFiles:
     - Path: ttmp/2026/07/04/mdp-1--mdlinkcheck-markdown-internal-link-checker/design-doc/01-implementation-guide-for-new-interns.md
       Note: Comprehensive implementation guide
 ExternalSources: []
-Summary: ""
-LastUpdated: 0001-01-01T00:00:00Z
-WhatFor: ""
-WhenToUse: ""
+Summary: >
+  Chronological record of spec analysis, design doc creation, and reMarkable upload
+  for the mdlinkcheck markdown link checker tool.
+LastUpdated: 2026-07-04T17:01:00Z
 ---
+
 
 
 # Diary
