@@ -92,3 +92,23 @@ The docmgr workspace needed to be initialized with a ticket and documents before
 - Ticket path: `2026/07/04/mdp-1--mdlinkcheck-markdown-internal-link-checker`
 - Design doc: `design-doc/01-implementation-guide-for-new-interns.md`
 - Diary: `reference/01-investigation-diary.md`
+
+## Step 2: Upload to reMarkable
+
+### What I did
+- Ran `remarquee status` — confirmed OK.
+- Ran `remarquee cloud account --non-interactive` — confirmed account `wesen@ruinwesen.com`.
+- Ran dry-run bundle upload — verified PDF would be created with ToC.
+- Ran actual bundle upload of design doc + diary — uploaded successfully.
+- Verified remote listing at `/ai/2026/07/04/mdp-1`.
+
+### Upload path
+`/ai/2026/07/04/mdp-1` → `mdp-1 — mdlinkcheck Implementation Guide.pdf`
+
+### What worked
+- `remarquee upload bundle` created a single PDF with clickable ToC and uploaded to reMarkable cloud.
+
+### Technical details
+- Bundle: design-doc/01-implementation-guide-for-new-interns.md + reference/01-investigation-diary.md
+- Pandoc was used for PDF rendering (LaTeX backend)
+- PDF uploaded via rmapi to reMarkable cloud
