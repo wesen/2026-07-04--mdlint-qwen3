@@ -5,6 +5,16 @@ topics:
       description: Backend services
     - slug: websocket
       description: WebSocket lifecycle & events
+    - slug: cli
+      description: Command-line interface tools
+    - slug: link-checker
+      description: Link validation and checking tools
+    - slug: markdown
+      description: Markdown processing tools
+    - slug: python
+      description: Python language tools
+    - slug: stdlib-tool
+      description: Standard library only tools
 docTypes:
     - slug: design-doc
       description: Structured rationale and architecture notes
