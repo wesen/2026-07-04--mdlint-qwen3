@@ -27,7 +27,22 @@ Chronological record of the research, analysis, and design work for **mdlinkchec
 
 ### Prompt Context
 
-**User prompt (verbatim):** "/momdel\n\nCreate a new docmgr ticket to implement @TASK.md.txt .\n\n\n\nCreate  a detailed analysis / design / implementation guide that is for a new intern, explaining all the parts of the system needed to understand what it is, with prose paragraphs and bullet point sand\npseudocode and diagrams and api references and file references. It should be very clear and technical. Store in the ticket and the nupload to remarkable.\n\n\n\n\n\nKeep a diary as you work and commit at appropriate intervals."
+**User prompt (verbatim):**
+
+```
+/momdel
+
+Create a new docmgr ticket to implement @TASK.md.txt .
+
+
+
+Create  a detailed analysis / design / implementation guide that is for a new intern, explaining all the parts of the system needed to understand what it is, with prose paragraphs and bullet point sand
+pseudocode and diagrams and api references and file references. It should be very clear and technical. Store in the ticket and the nupload to remarkable.
+
+
+
+Keep a diary as you work and commit at appropriate intervals.
+```
 
 **Assistant interpretation:** The user wants me to create a docmgr ticket for implementing the mdlinkcheck tool described in TASK.md.txt, write a comprehensive implementation guide for interns, store it in the ticket, upload to reMarkable, and keep a diary.
 
