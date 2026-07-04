@@ -118,3 +118,69 @@ The docmgr workspace needed to be initialized with a ticket and documents before
 - Bundle: design-doc/01-implementation-guide-for-new-interns.md + reference/01-investigation-diary.md
 - Pandoc was used for PDF rendering (LaTeX backend)
 - PDF uploaded via rmapi to reMarkable cloud
+
+
+## Step 3: Implementation — Phase 1 Scaffold & CLI
+
+### What I did
+- Created `mdlinkcheck/` package directory with `__init__.py`, `__main__.py`, `parse.py`, `resolve.py`, `report.py`.
+- Implemented CLI argument parsing with `argparse`: positional `<directory>`, `--json` flag, `--ignore` repeatable flag.
+- Implemented exit code 2 for nonexistent/non-directory path.
+- Implemented directory walking with `Path.rglob('*.md')`, sorted.
+
+### Why
+Phase 1 of the implementation plan: scaffolding and CLI entry point.
+
+### What worked
+- `argparse` with `nargs='?'` for directory, `action='store_true'` for --json, `action='append'` for --ignore.
+
+### What didn't work
+- N/A — scaffolding was straightforward.
+
+### Technical details
+- Module structure: `mdlinkcheck/__init__.py`, `__main__.py`, `parse.py`, `resolve.py`, `report.py`
+
+
+## Step 4: Implementation — Phases 1-6
+
+### What I did
+- Created `mdlinkcheck/` package with 5 modules: `__init__.py`, `__main__.py`, `parse.py`, `resolve.py`, `report.py`.
+- **Phase 1:** CLI scaffolding with argparse — directory positional, --json flag, --ignore repeatable.
+- **Phase 2:** Markdown parsing — fenced-block exclusion (``` and ~~~), inline/image link regex, reference def/link regex, ATX heading regex.
+- **Phase 3:** Frozen slug algorithm — 4-step process (strip, lowercase, remove non-alphanumeric, spaces to hyphens).
+- **Phase 4:** Link classification and resolution — external/empty/internal, relative-to-containing-file path resolution, anchor validation in same-file and cross-file.
+- **Phase 5:** Main orchestration — directory walk, ignore-glob filtering, per-file scan, sorted broken list.
+- **Phase 6:** Report output — JSON matching frozen schema, human-readable summary.
+- **Fix:** Removed stale `checked` parameter from `_validate_internal_link()` function signature and calls.
+
+### Why
+Followed the 8-phase implementation plan from the design doc to build a complete, testable CLI tool.
+
+### What worked
+- All 26 acceptance tests pass on first attempt after the one signature fix.
+- The frozen slug algorithm (`## FAQ & Help` → `faq--help`) works correctly.
+- Fenced-block exclusion handles both ``` and ~~~ delimiters.
+- Reference links with case-insensitive labels work correctly.
+
+### What didn't work
+- Initial `_validate_internal_link` signature had a `checked` parameter that the callers no longer passed after refactoring. Fixed by removing the parameter.
+
+### What I learned
+- The `run_json` helper in the acceptance tests creates fresh tmpdirs per test, so tests are properly isolated.
+- The `--ignore` glob uses fnmatch against forward-slash paths — no need for Windows path conversion in the filter itself.
+- Directory targets (`[dir](docs)`) are valid as long as the path exists (file or directory).
+
+### Technical details
+- 5 modules, ~560 lines total
+- All stdlib: `re`, `pathlib`, `argparse`, `fnmatch`, `json`, `sys`
+- 26/26 acceptance tests passing (1.08s)
+
+## Step 5: Finalize — README, commit, upload
+
+### What I did
+- Wrote `README.md` documenting usage, flags, exit codes, link types, anchor algorithm, and module structure.
+- Committed all code and docs.
+- Updated diary and ticket bookkeeping.
+
+### What worked
+- All 26/26 acceptance tests pass.
