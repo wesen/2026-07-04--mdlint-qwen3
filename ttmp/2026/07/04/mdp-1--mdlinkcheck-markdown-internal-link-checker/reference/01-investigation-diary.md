@@ -184,3 +184,19 @@ Followed the 8-phase implementation plan from the design doc to build a complete
 
 ### What worked
 - All 26/26 acceptance tests pass.
+
+## Step 6: Final upload to reMarkable
+
+### What I did
+- Ran `remarquee upload bundle` with --force to overwrite with updated docs.
+- Verified listing at `/ai/2026/07/04/mdp-1`.
+
+### Upload path
+`/ai/2026/07/04/mdp-1` → `mdp-1 — mdlinkcheck Implementation Guide.pdf`
+
+### Validation
+- `docmgr doctor --ticket mdp-1` — all checks passed
+- All 26/26 acceptance tests passing
+
+### Final commit
+- `0b61414` — Implement mdlinkcheck package (5 modules, README, scripts)
